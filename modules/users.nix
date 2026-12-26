@@ -7,7 +7,7 @@
   '';
 
   programs = {
-    adb.enable                = false;
+    # adb.enable                = false;
     vim.enable                = true;
     vim.defaultEditor         = true;
     bash.interactiveShellInit = ''
@@ -43,35 +43,37 @@
     packages = with pkgs; [
       firefox chromium
       (discord.override { withVencord = true; })
+      vesktop # stoat-desktop
       arrpc nixpkgs-pinned.element-desktop
       signal-desktop zoom-us
       transmission_4-qt # transmission_4-gtk
 
       # (let hackedPkgs = pkgs.extend (final: prev: { buildFHSEnv = args: prev.buildFHSEnv (args // { extraBwrapArgs = (args.extraBwrapArgs or []) ++ [ "--cap-add ALL" ]; }); }); in hackedPkgs.lutris)
       lutris spotify
-      nexusmods-app-unfree
       prismlauncher
-      steam-run obs-studio
-      wineWowPackages.staging
+      steam-run steamcmd obs-studio
+      wineWow64Packages.staging
       protontricks winetricks
-      streamlink-twitch-gui-bin
+      nixpkgs-pinned.streamlink-twitch-gui-bin
       streamlink chatterino2
 
       gimp libreoffice
       ffmpeg libratbag piper
-      vlc audacity
-      kitty powerline via
+      vlc audacity kdePackages.kdenlive
+      kitty via nixpkgs-pinned.python311Packages.powerline
       mendeley # gnome-latex
       postgresql # ventoy-full
       docker zlib rar fuse
 
       binutils gcc
-      lmstudio
+      #lmstudio
+
+      vscode-langservers-extracted
 
       haskell-language-server
       #haskellPackages.ghcup
       haskellPackages.cabal-install
-      haskell.compiler.ghc8107Binary
+      #haskell.compiler.ghc8107Binary
       haskellPackages.cabal2nix
       haskellPackages.happy
       haskellPackages.alex
@@ -93,7 +95,7 @@
         vscode-extensions.eamodio.gitlens
         vscode-extensions.tomoki1207.pdf
       ];
-    })] ++ [ nodejs (vimHugeX.customize {
+    })] ++ [ nodejs (vim-full.customize {
       name        = "vim";
       vimrcConfig = {
         packages.myplugins.opt   = [];

@@ -76,6 +76,15 @@
     enable = true;
   };
 
+  programs.nix-ld = {
+    enable = true;
+    libraries = (pkgs.steam-run.args.multiPkgs pkgs) ++ [
+      pkgs.nspr
+    ];
+  };
+
+  programs.firejail.enable = true;
+
   hardware.amdgpu.overdrive.ppfeaturemask = "0xffffffff";
   hardware.amdgpu.overdrive.enable = true;
 
@@ -133,7 +142,7 @@
     "share/thumbnailers"
   ];
   environment.systemPackages = with pkgs; [
-    virt-manager
+    virt-manager wireguard-tools #protonvpn-gui
     mesa vulkan-tools vulkan-loader vulkan-headers
 
     (pkgs.callPackage ./../extra/VK_hdr_layer.nix { })

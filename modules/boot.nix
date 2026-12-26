@@ -5,7 +5,7 @@
 
   boot = {
     # kernelPackages = config.boot.zfs.package.latestCompatibleLinuxPackages;
-    kernelPackages = pkgs.linuxPackages_6_12;
+    kernelPackages = pkgs.linuxPackages_6_18;
     kernelModules  = [ "kvm-amd" ];
     kernelParams   = [ "nohibernate" ];
 
