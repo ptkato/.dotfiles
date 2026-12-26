@@ -1,4 +1,4 @@
-{ config, pkgs, nixos-unstable, nixpkgs-unstable, ... }:
+{ config, lib, pkgs, nixos-unstable, nixpkgs-unstable, ... }:
 
 {
   services.hardware.openrgb = {
@@ -78,10 +78,21 @@
 
   programs.nix-ld = {
     enable = true;
-    libraries = (pkgs.steam-run.args.multiPkgs pkgs) ++ [
-      pkgs.nspr
+    libraries = with pkgs; (steam-run.args.multiPkgs pkgs) ++ [
+      nspr glib nss atk
+      cups dbus cairo
+      gtk3 pango
+      libx11 libxcomposite
+      libxdamage libxext
+      libxfixes libxrandr
+      libgbm expat
+      libxcb libxkbcommon
+      udev alsa-lib
     ];
   };
+
+  environment.sessionVariables.NIX_LD_LIBRARY_PATH = lib.mkForce
+    "/run/current-system/sw/share/nix-ld/lib:/etc/sane-libs";
 
   programs.firejail.enable = true;
 
